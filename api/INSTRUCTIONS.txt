@@ -1,0 +1,34 @@
+=========================================================
+SYNC BACKFILL FIX — DO THIS, IN THIS ORDER
+=========================================================
+
+1. Drop these 3 files into your install:
+     api/backfill_insights.php   (NEW)
+     api/sync_now.php            (REPLACE)
+     includes/sync_lib.php       (REPLACE)
+
+2. Open this URL in your browser, then WAIT for it to finish:
+     https://1x.petaronline.us/api/backfill_insights.php?days=180
+
+   It streams progress line-by-line. For your accounts it'll
+   take ~2-5 minutes per IG account because IG's API limits us
+   to one call per day per metric (50ms sleep between calls).
+   FB is faster (chunked).
+
+3. When you see "Done. OK=N · FAIL=0" and the per-account
+   coverage block at the bottom, reload your dashboard and
+   the Monthly Report. The chart for Mar 1-31 should now be
+   filled in.
+
+4. If anything FAILed, the error message tells you what.
+   Most likely cause: an IG/FB token expired. Reconnect from
+   Settings → Pages, then re-run the backfill URL.
+
+If you want to backfill further than 180 days:
+     ?days=365   (1 year, Meta retention is ~2y for FB Page insights)
+     ?days=730   (2 years, the cap)
+
+If you only want one platform or one account:
+     ?days=180&platform=instagram
+     ?days=180&account=5
+=========================================================

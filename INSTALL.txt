@@ -1,0 +1,23 @@
+SOCIAL MEDIA DASHBOARD — INSTALL
+by The Hyper Studio
+
+QUICK START
+-----------
+1. Upload all these files to your domain root
+2. Visit https://yourdomain.com/install.php in your browser
+3. Follow the wizard. install.php self-deletes when done.
+
+REQUIREMENTS
+------------
+- PHP 8.1+
+- MySQL 5.7+ or MariaDB 10.3+
+- PHP extensions: pdo_mysql, curl, gd
+- Meta Business Manager account
+
+UPGRADING (adds Threads support)
+--------------------------------
+1. Replace all dashboard files with this new version
+2. Run schema_threads.sql against your DB (one ALTER TABLE)
+3. Add the new daily cron job:
+   0 4 * * * /usr/local/bin/php /path/to/cron/refresh_threads_tokens.php
+4. Connect Threads accounts via Settings → Threads
